@@ -9,6 +9,10 @@ lives at `/`, English at `/en/`.
   megastructure sits behind everything. Five gates fly the camera to five
   structures, one per direction (systems, workbench, voice and language, reach,
   lab), and the chapter under each gate tells that direction in full.
+  Inside a chapter, pinned figures unfold in steps: there the wheel is read as
+  steps (one notch, one group of content; spun fast, whole pages), not as
+  distance. The page has a score generated in the browser with Web Audio (no
+  audio files); it is announced on entry and plays only if the visitor chooses.
 - `public/projects/index.html`, `public/en/projects/index.html`: the archive, a
   strata chart by year and a filterable index of the public repositories.
 - `public/fonts/`: self-hosted subsets of Archivo, Martian Mono, Doto and Noto
@@ -32,6 +36,8 @@ whose quick search reads the older snapshot in `src/data/projects.json`.
   2026-11-28; this replaces the earlier rule that excluded them.
 - Akiko-no-Hikari is not listed on the homepage or in the archive.
 - No analytics and no third-party requests: fonts are served from this site.
+- No sound without the visitor's choice. The choice is kept in the browser's
+  local storage; nothing is sent anywhere.
 - No email address on the homepage. Documents use `{{email}}` from
   `site.config.mjs`.
 
