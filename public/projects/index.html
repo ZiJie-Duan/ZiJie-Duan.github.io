@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>try{localStorage.setItem('lang','zh')}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZiJie Duan 仓库索引</title>
+<meta name="description" content="段子杰全部公开仓库的资料页：按年份的地层图和可筛选的索引。">
+<link rel="canonical" href="https://zijie-duan.github.io/projects/">
+<link rel="alternate" hreflang="zh-Hans" href="https://zijie-duan.github.io/projects/">
+<link rel="alternate" hreflang="en" href="https://zijie-duan.github.io/en/projects/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zijie-duan.github.io/projects/">
+<meta property="og:description" content="段子杰全部公开仓库的资料页：按年份的地层图和可筛选的索引。">
+<meta property="og:image" content="https://zijie-duan.github.io/social.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>img{max-width:100%}</style>
+<style>
+/* Layout: opaque 1-bit plates over one fixed hall of solid, densely lined gates, towers and masses. Depth is time (2026 → 2017); scrolling walks back through it. */
+:root{
+  --ground:#07090a;
+  --ink:#e6e8e3;
+  --ink-2:color-mix(in srgb,var(--ink) 66%,var(--ground));
+  --ink-3:color-mix(in srgb,var(--ink) 40%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 24%,var(--ground));
+  --f-display:"Archivo","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-body:"Archivo","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-dot:"Doto","Martian Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){--ground:#e3e4de;--ink:#0b0c0c;color-scheme:light}
+}
+:root[data-theme="light"]{--ground:#e3e4de;--ink:#0b0c0c;color-scheme:light}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--ground)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.en{display:none}
+:root[data-lang="en"] .zh{display:none}
+:root[data-lang="en"] .en{display:inline}
+
+#shaft{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.page{position:relative;z-index:1;overflow-x:hidden;overflow-x:clip}
+.wrap{max-width:1360px;margin-inline:auto;padding-left:max(clamp(16px,4.2vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4.2vw,64px),env(safe-area-inset-right,0px))}
+
+.mono{font-family:var(--f-mono);font-stretch:87.5%;font-size:11.5px;line-height:1.5;letter-spacing:.07em;text-transform:uppercase}
+.tape{display:inline-block;background:var(--ground);color:var(--ink);border:1px solid var(--rule);padding:4px 9px;text-decoration:none}
+a.tape:hover,button.tape:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+button.tape{cursor:pointer}
+
+/* plates */
+.plate{position:relative;background:var(--ground);border:1px solid var(--ink)}
+.plate.sh::after{content:"";position:absolute;inset:10px -10px -10px 10px;z-index:-1;pointer-events:none;background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 6px)}
+
+/* extruded type: copies scaled toward the shaft's vanishing point */
+.xt{position:relative;display:inline-block;white-space:nowrap}
+.xt-f{position:relative;display:block}
+.xt-l{position:absolute;inset:0;z-index:-1;display:block;transform-origin:var(--ox,60%) var(--oy,-40%);transform:scale(var(--s,1));color:var(--ground);-webkit-text-stroke:2px color-mix(in srgb,var(--ink) var(--o,40%),var(--ground));paint-order:stroke fill;pointer-events:none;user-select:none}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-block:16px}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.brand span{opacity:.5}
+
+/* hero */
+[hidden]{display:none!important}
+.hero{display:flex;flex-direction:column;min-height:min(94vh,940px);min-height:min(94svh,940px)}
+.hero>.wrap{width:100%}
+.hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(20px,3vw,48px);align-items:end;padding-block:8px clamp(30px,5vh,58px)}
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px;height:100%;min-width:0}
+.cap{margin:0;max-width:50em;text-transform:none;letter-spacing:.03em}
+.name{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,1.6vw,24px)}
+.lat{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:min(13.6vw,206px);line-height:.86;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.lat .xt-f{color:var(--ink)}
+.han{display:inline-flex;align-items:center;gap:.55em;background:var(--ink);color:var(--ground);padding:.24em .55em;font-family:var(--f-han);font-weight:900;font-size:clamp(18px,2.1vw,28px);line-height:1.2;letter-spacing:.1em;white-space:nowrap}
+.han i{font:300 .78em/1 var(--f-display);font-stretch:125%;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.intro{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:15px}
+.intro-top{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;color:var(--ink-2)}
+.lead{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(24px,2.3vw,31px);line-height:1.15;text-wrap:balance}
+.txt{margin:0;font-size:15px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--ink)}
+.stats>div{display:flex;flex-direction:column-reverse;gap:4px;padding:11px 10px 9px;border-left:1px solid var(--rule)}
+.stats>div:first-child{border-left:0;padding-left:0}
+.stats dt{color:var(--ink-2)}
+.stats dd{margin:0;font:900 clamp(34px,3.5vw,46px)/1 var(--f-dot);letter-spacing:.02em}
+.uptime{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.uptime b{font:900 21px/1 var(--f-dot);letter-spacing:.05em;white-space:nowrap}
+.uptime span{color:var(--ink-2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--ground);padding:9px 13px;text-decoration:none}
+.btn:hover{background:var(--ground);color:var(--ink)}
+.btn.alt{background:var(--ground);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--ground)}
+
+/* sections */
+.sec{padding-top:clamp(96px,18vh,210px)}
+.sec-head{display:grid;gap:16px;justify-items:start;margin-bottom:30px}
+.ghost{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(56px,15vw,228px);line-height:.84;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.03em;color:var(--ground);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.ghost .xt-f{color:var(--ground);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.sec-line{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.sec-line h2{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(22px,2.6vw,34px);line-height:1.15;background:var(--ink);color:var(--ground);padding:.12em .42em}
+.sec-line p{margin:0;max-width:62ch;background:var(--ground);border:1px solid var(--rule);padding:5px 10px;font-size:14px;line-height:1.55}
+
+/* now building */
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.proj{display:flex;flex-direction:column;min-width:0}
+.glyph{display:block;width:100%;aspect-ratio:16/9;border-bottom:1px solid var(--ink)}
+.glyph svg{display:block;width:100%;height:100%}
+.glyph svg *{vector-effect:non-scaling-stroke}
+.glyph text{font:500 8px var(--f-mono);letter-spacing:.08em;fill:currentColor;stroke:none}
+.proj-body{flex:1;display:flex;flex-direction:column;gap:11px;padding:16px 18px 18px}
+.proj-top{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;color:var(--ink-2)}
+.proj h3{margin:0;font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(24px,2.2vw,31px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.proj h3 small{font-size:.5em;font-weight:500;font-stretch:100%;letter-spacing:.06em;margin-left:.5em;opacity:.7}
+.proj p{margin:0;font-size:14.5px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--rule);padding:2px 7px;color:var(--ink-2);text-transform:none}
+.links{margin-top:auto;padding-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.go{display:inline-block;border:1px solid var(--ink);padding:6px 10px;text-decoration:none;overflow-wrap:anywhere}
+.go:hover{background:var(--ink);color:var(--ground)}
+.none{color:var(--ink-3)}
+.dirs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+.dir{grid-column:span 2;color:inherit;text-decoration:none}
+.dir-l{grid-column:span 3}
+.dir h3{font-stretch:100%;text-transform:none;letter-spacing:0}
+.dir:hover .go{background:var(--ink);color:var(--ground)}
+
+/* 1-bit textures for the six fields */
+.pat{display:inline-block;flex:none;width:14px;height:14px;border:1px solid currentColor}
+.cell{min-width:0;height:30px;padding:0;border:1px solid currentColor;background-color:transparent;cursor:pointer}
+.cell:hover,.cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pat-ai{background:currentColor}
+.pat-systems{background:repeating-linear-gradient(135deg,currentColor 0 1.5px,transparent 1.5px 5px)}
+.pat-hardware{background:radial-gradient(circle,currentColor 1.1px,transparent 1.6px) 1px 1px/6px 6px}
+.pat-web{background:repeating-linear-gradient(0deg,currentColor 0 1.5px,transparent 1.5px 5px)}
+.pat-tools{background:linear-gradient(to top right,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.pat-learning{background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 5px)}
+
+/* strata */
+.strata{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:clamp(20px,3vw,40px);padding:clamp(16px,2.4vw,30px)}
+.layers{display:flex;flex-direction:column;min-width:0}
+.layer{display:grid;grid-template-columns:62px minmax(0,1fr) 30px;align-items:center;gap:12px;padding-block:8px;border-bottom:1px solid var(--rule)}
+.layer:last-child{border-bottom:0}
+.layer .yr{font:900 23px/1 var(--f-dot)}
+.layer .ct{text-align:right;color:var(--ink-2)}
+.cells{display:grid;grid-template-columns:repeat(var(--cols,9),minmax(0,1fr));gap:5px;min-height:30px;align-items:center}
+.cells:empty::before{content:"";grid-column:1/-1;border-top:1px dashed var(--rule)}
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:10px;padding-block:7px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.legend li b{margin-left:auto;font:900 19px/1 var(--f-dot)}
+.readout{border:1px solid var(--ink);padding:12px 13px;min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.readout strong{font-family:var(--f-display);font-weight:800;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.readout span{color:var(--ink-2)}
+
+/* index */
+.idx-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--ink)}
+.fbtn{border:1px solid var(--rule);background:transparent;padding:5px 9px;cursor:pointer;text-transform:none}
+.fbtn b{font-weight:500;opacity:.6;margin-left:3px}
+.fbtn:hover{border-color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.idx-count{margin-left:auto;color:var(--ink-2)}
+.rows{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row-h{display:grid;grid-template-columns:70px minmax(0,1.5fr) minmax(0,1fr) 152px 116px 14px;gap:14px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:10px 16px;cursor:pointer}
+.row-h:hover,.row[data-open] .row-h{background:var(--ink);color:var(--ground)}
+.row-h:focus-visible{outline-offset:-3px}
+.r-date,.r-lang,.r-stage,.r-x{font-family:var(--f-mono);font-stretch:87.5%;font-size:11.5px;letter-spacing:.05em}
+.r-date{font-variant-numeric:tabular-nums}
+.r-name{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.r-meta{display:contents}
+.r-field{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}
+.r-lang,.r-stage{opacity:.72}
+.r-lang{white-space:nowrap}
+.big span:first-child{min-width:0}
+.uptime b i{font:700 .78em/1 var(--f-mono);font-style:normal;margin-inline:1px}
+.row-b{display:grid;gap:10px;justify-items:start;padding:12px 16px 18px 100px;max-width:86ch}
+.row-b p{margin:0;font-size:14.5px;line-height:1.7}
+
+/* contact + foot */
+.contact{display:grid;gap:18px;max-width:980px;padding:clamp(18px,2.6vw,34px)}
+.big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(17px,3.6vw,46px);line-height:1.05;text-decoration:none;border-block:1px solid var(--ink);padding:.34em .1em;overflow-wrap:anywhere}
+.big:hover{background:var(--ink);color:var(--ground)}
+.more{list-style:none;margin:0;padding:0}
+.more li{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding-block:9px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.more li:last-child{border-bottom:0}
+.more a{text-transform:none;overflow-wrap:anywhere}
+.foot{margin-top:clamp(90px,15vh,170px)}
+.dither{height:192px;background-repeat:repeat-x;background-size:16px 192px;image-rendering:pixelated}
+.foot-in{background:var(--ink);color:var(--ground);padding-block:24px 64px}
+.foot-row{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+
+/* depth readout */
+.hud{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:8px;background:var(--ground);color:var(--ink);border:1px solid var(--ink);padding:5px 8px;pointer-events:none}
+.hud b{font:900 16px/1 var(--f-dot)}
+.ticks{display:flex;gap:2px}
+.ticks i{width:4px;height:9px;border:1px solid var(--ink)}
+.ticks i.on{background:var(--ink)}
+
+@media (max-width:1040px){
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dir,.dir-l{grid-column:span 3}
+  .dir:last-child{grid-column:span 6}
+}
+@media (max-width:1100px){
+  .hero-main{grid-template-columns:minmax(0,1fr);align-items:start}
+  .hero-left{height:auto}
+  .name{padding-top:clamp(110px,24vh,230px)}
+  .lat{font-size:clamp(64px,22.5vw,230px)}
+}
+@media (max-width:980px){
+  .strata{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .row-h{grid-template-columns:58px minmax(0,1fr) 14px;gap:3px 10px;padding:11px 12px}
+  .r-meta{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;grid-column:2;grid-row:2}
+  .r-x{grid-column:3;grid-row:1}
+  .row-b{padding:10px 12px 16px}
+  .idx-tools{padding:12px}
+  .idx-count{margin-left:0;width:100%}
+  .ticks{display:none}
+}
+@media (max-width:640px){
+  .plates{grid-template-columns:minmax(0,1fr)}
+  .dir,.dir-l{grid-column:span 6}
+  .layer{grid-template-columns:52px minmax(0,1fr) 22px;gap:8px}
+  .cells{gap:3px}
+  .cell{height:26px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.ahead{padding-bottom:8px}.atitle{margin:clamp(28px,6vh,64px) 0 12px;font-family:var(--f-display);font-weight:900;font-size:clamp(30px,5vw,64px);line-height:1.08;text-wrap:balance}.alead{margin:0;max-width:62ch;font-size:15.5px}.sec{padding-top:clamp(40px,7vh,84px)}.dither{display:none}.foot{margin-top:clamp(60px,10vh,120px)}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+<header class="wrap ahead">
+  <div class="bar">
+    <a class="tape mono" href="/">← <span class="zh">主页</span><span class="en">Home</span></a>
+    <nav aria-label="Sections">
+      <a class="tape mono" href="#strata"><span class="zh">地层</span><span class="en">Strata</span></a>
+      <a class="tape mono" href="#index"><span class="zh">索引</span><span class="en">Index</span></a>
+      <button class="tape mono" id="lang" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </div>
+  <h1 class="atitle"><span class="zh">资料页：全部公开仓库</span><span class="en">Archive: every public repository</span></h1>
+  <p class="alead"><span class="zh">主页按方向把东西讲了一遍。这里是按时间排的完整清单：46 个公开仓库，每个都有一句说明和链接。</span><span class="en">The homepage tells the work by direction. This is the complete list by time: 46 public repositories, each with a summary and a link.</span></p>
+</header>
+
+<main>
+
+<section class="sec" id="strata">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-line">
+        <h2><span class="zh">地层</span><span class="en">Strata</span></h2>
+        <p><span class="zh">2018 年至今创建的 46 个公开仓库。一格一个，越往下越早，纹理代表方向。</span><span class="en">46 public repositories created since 2018. One cell each, older as you go down. Texture marks the field.</span></p>
+      </div>
+    </div>
+    <div class="plate sh strata">
+      <div class="layers" id="layers"></div>
+      <div class="side">
+        <ul class="legend" id="legend"></ul>
+        <div class="readout" id="readout" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="index">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-line">
+        <h2><span class="zh">索引</span><span class="en">Index</span></h2>
+        <p><span class="zh">全部条目，按创建时间从新到旧。点开一行看简介和链接。</span><span class="en">Every entry, newest first by creation date. Open a row for its summary and link.</span></p>
+      </div>
+    </div>
+    <div class="plate sh">
+      <div class="idx-tools" id="filters"></div>
+      <ul class="rows" id="rows"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="dither" id="dither" aria-hidden="true"></div>
+  <div class="foot-in">
+    <div class="wrap foot-row mono">
+      <span>ZiJie Duan ／ 段子杰 ／ Peter</span>
+      <span><span class="zh">到底了 · 2017</span><span class="en">Bottom of the shaft · 2017</span></span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(()=>{
+'use strict';
+const REPOS=[{"id":"easytier-ios-build","n":"EasyTier for iOS","c":"systems","s":"ready","l":"Swift","cr":"2026-10-04","up":"2026-10-28","zh":"把 EasyTier 的 C FFI 编译成可嵌入 iOS 的 XCFramework，包含真机与模拟器构建、Swift 接入及 Expo 模块示例。","en":"Packages EasyTier’s C FFI as an iOS XCFramework, with device and simulator builds, Swift integration, and an Expo module example.","u":"https://github.com/ZiJie-Duan/easytier-ios-build"},{"id":"wwb_timer","n":"WWB Timer","c":"hardware","s":"ready","l":"Python","cr":"2026-10-24","up":"2026-10-24","zh":"把 OLED、数码管、LED 点阵和开关组合成 ESP32-C3 交互设备。支持脱机计时、高速串口控制，以及运行同一份 C++ 逻辑的网页模拟器。","en":"An ESP32-C3 device combining an OLED, segment display, LED matrix, and switch. Includes standalone timing, a serial API, and a browser simulator sharing its C++ logic.","u":"https://github.com/ZiJie-Duan/wwb_timer"},{"id":"SyncListen","n":"SyncListen","c":"ai","s":"ready","l":"Python","cr":"2024-08-14","up":"2026-10-08","zh":"面向桌面的语音写作工具，把录音、流式转写、AI 整理和剪贴板串成一个工作流。保留录音与会话，并支持失败后重试。","en":"A desktop voice-writing workflow combining recording, streaming transcription, AI editing, and clipboard output. Preserves recordings and sessions, with retry support.","u":"https://github.com/ZiJie-Duan/SyncListen"},{"id":"disaster-response-australia","n":"Disaster Response Australia","c":"web","s":"ready","l":"HTML","cr":"2025-09-11","up":"2025-11-09","zh":"面向灾害响应场景的地图应用，提供区域标注、响应人员控制台和公众求助流程。前端使用 Next.js，并接入地图与身份服务。","en":"A map-based disaster response application with area annotation, a responder console, and a public assistance flow. Built with Next.js and external map and identity services.","u":"https://github.com/ZiJie-Duan/disaster-response-australia"},{"id":"ag-drawing-board","n":"Angel’s Pixel Board","c":"web","s":"ready","l":"TypeScript","cr":"2025-11-11","up":"2025-11-20","zh":"一个可调色的 8×8 在线像素画板，支持保存十组作品。通过 API 和版本同步，把屏幕上的像素发送到外部设备。","en":"An 8×8 pixel-art canvas with color controls and ten saved slots. An API and version-based synchronization connect the canvas to external devices.","u":"https://github.com/ZiJie-Duan/ag-drawing-board"},{"id":"Subtitle-Generator","n":"Subtitle Generator","c":"ai","s":"ready","l":"Jupyter Notebook","cr":"2023-01-18","up":"2024-08-15","zh":"使用 Whisper 与语言模型处理音视频，生成带时间轴的多语言、双语字幕。包含媒体处理和中断后保存已处理结果的逻辑。","en":"Uses Whisper and language models to create timestamped multilingual and bilingual subtitles, with media processing and recovery of saved progress.","u":"https://github.com/ZiJie-Duan/Subtitle-Generator"},{"id":"Shirai-Kuroko","n":"Shirai Kuroko","c":"tools","s":"ready","l":"Python","cr":"2025-12-28","up":"2026-08-06","zh":"基于阿里云 OSS 的文件中转命令行工具。上传本地文件或转存 URL，并生成限时下载链接，也可列出和删除已上传文件。","en":"An Alibaba Cloud OSS file-transfer CLI. Upload local files or fetch a URL, generate expiring download links, and list or delete uploaded objects.","u":"https://github.com/ZiJie-Duan/Shirai-Kuroko"},{"id":"Ultrasonic-Suspension-Drive","n":"Ultrasonic Levitation","c":"hardware","s":"ready","l":"C","cr":"2022-04-24","up":"2024-05-24","zh":"用 STM32 产生 PWM，经驱动模块带动超声换能器，制作演示驻波的悬浮装置。仓库保留了嵌入式工程与搭建记录。","en":"A standing-wave demonstration device: an STM32 generates PWM to drive ultrasonic transducers through a driver module. Includes the embedded project and build notes.","u":"https://github.com/ZiJie-Duan/Ultrasonic-Suspension-Drive"},{"id":"ZiJie-Duan.github.io","n":"Personal Website","c":"web","s":"ready","l":"Astro","cr":"2026-10-31","up":"2026-10-31","zh":"这个个人网站的源码。使用 Astro 生成中英文页面，包含个人介绍、公开项目索引，以及应用支持与政策文档。","en":"The source for this personal website. Astro generates bilingual pages for the profile, public project directory, and app support documentation.","u":"https://github.com/ZiJie-Duan/ZiJie-Duan.github.io"},{"id":"Netlens","n":"NetLens","c":"systems","s":"built","l":"Python","cr":"2026-09-08","up":"2026-09-08","zh":"从终端电脑的视角观察网络可达性与业务响应，汇集诊断证据。包含 Windows 采集端、Python 服务及网页看板。","en":"Observes network reachability and service response from endpoint computers. Combines a Windows collector, Python service, and web dashboard for diagnostic evidence.","u":"https://github.com/ZiJie-Duan/Netlens"},{"id":"kun-wu-jie","n":"Kun Wu Jie","c":"tools","s":"built","l":"Java","cr":"2024-11-28","up":"2024-12-09","zh":"在 Bagel 之上构建的 Java 2D 游戏开发框架，探索坐标、精灵、事件与碰撞抽象。ShadowTaxi 是仓库中的应用实例。","en":"A Java 2D development framework built on Bagel, exploring coordinates, sprites, events, and collisions. ShadowTaxi serves as an application example.","u":"https://github.com/ZiJie-Duan/kun-wu-jie"},{"id":"I-Ching","n":"I Ching","c":"tools","s":"built","l":"Python","cr":"2023-11-04","up":"2023-11-15","zh":"一个围绕易经的交互小应用，包含 Python 服务、浏览器界面与容器配置，探索传统内容的数字化表达。","en":"An interactive I Ching application with a Python service, browser interface, and container setup, exploring a digital presentation of traditional content.","u":"https://github.com/ZiJie-Duan/I-Ching"},{"id":"ASDAN_TOOLKIT","n":"ASDAN Toolkit","c":"tools","s":"built","l":"Python","cr":"2020-11-27","up":"2021-08-02","zh":"为 ASDAN 商赛制作的数据辅助分析工具，围绕比赛中的运营表格与结果处理组织代码，并保留了早期 GUI 探索。","en":"Data-analysis helpers for an ASDAN business competition, organized around operational tables and results, with early GUI experiments.","u":"https://github.com/ZiJie-Duan/ASDAN_TOOLKIT"},{"id":"Talking-like-AI","n":"Talking like AI","c":"ai","s":"built","l":"TypeScript","cr":"2026-02-06","up":"2026-02-26","zh":"通过和 AI 对话练习表达的应用探索。包含聊天前端、会话服务与分阶段提示词，希望把模型的反馈转化成自己的表达能力。","en":"An application exploring expression through AI conversation, with a chat frontend, session service, and staged prompts for practice and feedback.","u":"https://github.com/ZiJie-Duan/Talking-like-AI"},{"id":"wg-config-wizard","n":"WireGuard Config Wizard","c":"systems","s":"built","l":"Python","cr":"2025-08-31","up":"2025-12-12","zh":"用配置输入生成 WireGuard 隧道配置，减少复杂网络拓扑中的重复编辑。提供生成器、命令入口和 YAML 示例。","en":"Generates WireGuard tunnel configurations from structured input to reduce repetitive work in complex network topologies. Includes a generator, CLI entry point, and YAML example.","u":"https://github.com/ZiJie-Duan/wg-config-wizard"},{"id":"Ayanami-Rei-rs","n":"Ayanami Rei","c":"systems","s":"built","l":"Rust","cr":"2024-11-24","up":"2024-11-29","zh":"用 Rust 控制作为 HID 设备的树莓派，探索 USB Gadget 与鼠标输入。仓库同时提供设备初始化和安装脚本。","en":"A Rust client for a Raspberry Pi acting as an HID device, exploring USB Gadget and mouse input, with device initialization and installation scripts.","u":"https://github.com/ZiJie-Duan/Ayanami-Rei-rs"},{"id":"ag-matrix","n":"AG Matrix","c":"hardware","s":"built","l":"C++","cr":"2025-11-11","up":"2025-11-21","zh":"基于 ESP32 LED 点阵的小设备实验，结合颜色、文字、游戏和 Wi-Fi 交互。保存了固件与若干独立示例。","en":"Experiments with an ESP32 LED matrix, combining color, text, games, and Wi-Fi interaction. Includes firmware and standalone examples.","u":"https://github.com/ZiJie-Duan/ag-matrix"},{"id":"Whitchdog","n":"Whitchdog","c":"systems","s":"built","l":"Rust","cr":"2024-08-21","up":"2024-09-14","zh":"一个 Rust 动态白名单工具，用客户端、服务端和控制模块管理 iptables，另有 Kubernetes ingress 相关模块。","en":"A Rust dynamic-whitelist tool with client, server, and iptables control components, plus a Kubernetes ingress-related module.","u":"https://github.com/ZiJie-Duan/Whitchdog"},{"id":"Nanachi","n":"Nanachi","c":"ai","s":"built","l":"Python","cr":"2025-01-23","up":"2025-02-18","zh":"为 Kitty 终端探索基于语言模型的扩展交互，包含终端通信封装、模型接口，以及快速填充和完整交互两个入口。","en":"An LLM-based interaction extension for Kitty, with terminal communication wrappers, a model interface, and quick-fill and full-interaction entry points.","u":"https://github.com/ZiJie-Duan/Nanachi"},{"id":"memo_scanner","n":"Memory Scanner","c":"systems","s":"built","l":"C","cr":"2023-10-14","up":"2023-10-15","zh":"用 C 编写的进程内存扫描与编辑工具，探索类似 Cheat Engine 的地址查找与修改流程。实现拆分为扫描、命令和进程模块。","en":"A C process-memory scanning and editing tool exploring address discovery and modification, with scanner, command, and process modules.","u":"https://github.com/ZiJie-Duan/memo_scanner"},{"id":"Schooling-Chill-Out-Assistant","n":"Schooling Chill-Out Assistant","c":"ai","s":"built","l":"Python","cr":"2023-07-28","up":"2023-10-10","zh":"围绕学习场景制作的媒体与字幕辅助工具，包含浏览器控制、视频界面、Whisper 转写和语言模型接口。","en":"Media and subtitle helpers for study workflows, with browser control, a video interface, Whisper transcription, and a language-model interface.","u":"https://github.com/ZiJie-Duan/Schooling-Chill-Out-Assistant"},{"id":"Auto_Film_Developer","n":"Auto Film Developer","c":"hardware","s":"lab","l":"C++","cr":"2023-01-02","up":"2023-01-12","zh":"基于 ESP32 的小型胶片冲洗机实验。用 Arduino 程序与硬件接口组织冲洗设备控制，保留了早期实现。","en":"A small ESP32 film-development experiment using an Arduino program and hardware interface to control the device. Preserves an early implementation.","u":"https://github.com/ZiJie-Duan/Auto_Film_Developer"},{"id":"Tossable-Smart-Torch","n":"Tossable Smart Torch","c":"hardware","s":"lab","l":"Python","cr":"2024-01-05","up":"2024-05-24","zh":"用 ESP32 和 MPU6050 感知运动并控制亮度的灯光原型，结合 MicroPython、PCB 与外壳设计，探索实体交互。","en":"A motion-controlled lighting prototype using an ESP32 and MPU6050, combining MicroPython, PCB design, and enclosure work.","u":"https://github.com/ZiJie-Duan/Tossable-Smart-Torch"},{"id":"Freckers-Zero","n":"Freckers Zero","c":"ai","s":"lab","l":"Jupyter Notebook","cr":"2025-03-19","up":"2025-06-03","zh":"用类 AlphaZero 架构探索双人棋盘游戏，结合神经网络、蒙特卡洛树搜索与自我对弈训练，记录训练中的尝试与局限。","en":"Explores a two-player board game through an AlphaZero-like architecture, combining neural networks, Monte Carlo tree search, and self-play training.","u":"https://github.com/ZiJie-Duan/Freckers-Zero"},{"id":"MTCNN_FaceLoc","n":"MTCNN Face Localization","c":"ai","s":"lab","l":"Jupyter Notebook","cr":"2024-04-02","up":"2024-04-23","zh":"围绕 MTCNN 人脸定位进行训练和推理实验，包含数据集划分、Notebook、摄像头入口和 ONNX 导出代码。","en":"Experiments with MTCNN face localization through dataset preparation, notebooks, webcam inference, and ONNX export code.","u":"https://github.com/ZiJie-Duan/MTCNN_FaceLoc"},{"id":"Dianna_System_C","n":"Dianna System","c":"hardware","s":"lab","l":"C++","cr":"2022-10-18","up":"2023-01-08","zh":"一个 Arduino 微控制器小系统，包含硬件接口、屏幕驱动实验和贪吃蛇示例，尝试把多个模块组织到一起。","en":"A small Arduino microcontroller system combining hardware interfaces, display experiments, and a snake-game example.","u":"https://github.com/ZiJie-Duan/Dianna_System_C"},{"id":"AI_Toolkit","n":"AI Toolkit","c":"ai","s":"lab","l":"Python","cr":"2023-03-27","up":"2023-09-25","zh":"早期 AI 工具实验合集，涵盖语音翻译、聊天界面、模型调用与客户端通信，保留不同方案的迭代代码。","en":"A collection of early AI-tool experiments covering speech translation, chat interfaces, model calls, and client communication across several iterations.","u":"https://github.com/ZiJie-Duan/AI_Toolkit"},{"id":"Ouchie-Back-Timer","n":"Ouchie Back Timer","c":"tools","s":"lab","l":"Other","cr":"2026-05-17","up":"2026-05-17","zh":"一个提醒长时间写代码的人起身活动的计时器设想。公开仓库目前保留项目说明，等待后续实现。","en":"An idea for a timer that reminds people to take a break during long coding sessions. The public repository currently contains the project description.","u":"https://github.com/ZiJie-Duan/Ouchie-Back-Timer"},{"id":"belabela.github.io","n":"Lucycore Website","c":"web","s":"built","l":"Shell","cr":"2018-06-06","up":"2020-06-08","zh":"早期个人主页与工具说明站，保存网页内容、更新记录以及脚本使用文档，作为过去开发工作的档案。","en":"An early personal website and tool-documentation site, preserving pages, changelogs, and script documentation as a historical archive.","u":"https://github.com/ZiJie-Duan/belabela.github.io"},{"id":"hlby_web","n":"Haileybury Website","c":"web","s":"built","l":"CSS","cr":"2019-08-30","up":"2019-10-05","zh":"早期校园网站项目，围绕网页、活动内容和照片功能组织前后端代码，记录校园应用开发的探索。","en":"An early school website combining pages, activity content, and photo-related features, recording an exploration of school web applications.","u":"https://github.com/ZiJie-Duan/hlby_web"},{"id":"hlby_web_old","n":"Haileybury Web · Early","c":"web","s":"built","l":"CSS","cr":"2019-03-04","up":"2019-06-09","zh":"校园网站的早期版本，为初中部场景制作轻量 Web 应用。保留 Python 服务、页面模板与照片墙相关资料。","en":"An earlier lightweight school web application for junior-school use, preserving a Python service, templates, and photo-wall materials.","u":"https://github.com/ZiJie-Duan/hlby_web_old"},{"id":"Observer-Web","n":"Observer Web","c":"web","s":"built","l":"HTML","cr":"2020-04-30","up":"2020-07-01","zh":"中学生观察者联盟的早期网页开发仓库，保存页面设计、样例与辅助脚本，记录一次组织网站的搭建过程。","en":"An early website repository for a student observers’ community, preserving page designs, samples, and helper scripts.","u":"https://github.com/ZiJie-Duan/Observer-Web"},{"id":"lcv2","n":"LCV2","c":"systems","s":"built","l":"Python","cr":"2018-06-10","up":"2021-02-25","zh":"早期网络客户端与辅助工具项目，保留客户端、服务端和多轮迭代实现，作为网络编程探索的历史记录。","en":"An early network-client and utility project preserving client, server, and iterative implementations as a history of networking experiments.","u":"https://github.com/ZiJie-Duan/lcv2"},{"id":"V2ray_old","n":"V2Ray · Early Client","c":"systems","s":"built","l":"Python","cr":"2018-02-06","up":"2018-06-09","zh":"早期桌面网络客户端项目，以 Python 封装相关组件，保留不同平台的启动和管理代码。","en":"An early desktop networking client wrapping related components in Python, with platform-specific launch and management code.","u":"https://github.com/ZiJie-Duan/V2ray_old"},{"id":"AI_GOGOGO","n":"AI Learning Lab","c":"learning","s":"notes","l":"Jupyter Notebook","cr":"2023-07-25","up":"2024-08-06","zh":"机器学习学习与实验记录，涵盖 Keras、PyTorch、分类、人脸定位和运动传感器数据分析，主要以 Notebook 和脚本组织。","en":"Machine-learning notes and experiments covering Keras, PyTorch, classification, face localization, and motion-sensor analysis through notebooks and scripts.","u":"https://github.com/ZiJie-Duan/AI_GOGOGO"},{"id":"DRL-note","n":"Deep RL Notes","c":"learning","s":"notes","l":"Python","cr":"2025-03-02","up":"2025-05-14","zh":"深度强化学习笔记与小游戏实验，围绕智能体、游戏环境、自我对弈和模拟器积累实现与观察。","en":"Deep reinforcement-learning notes and small-game experiments covering agents, environments, self-play, and simulation.","u":"https://github.com/ZiJie-Duan/DRL-note"},{"id":"Rust-Note","n":"Rust Notes","c":"learning","s":"notes","l":"Rust","cr":"2024-03-12","up":"2024-12-09","zh":"Rust 学习仓库，收集命令行、GUI、所有权与设计模式等练习。多个独立 Cargo 工程对应不同主题。","en":"Rust learning projects covering command-line tools, GUIs, ownership, and design patterns, organized as separate Cargo projects.","u":"https://github.com/ZiJie-Duan/Rust-Note"},{"id":"arduino-note","n":"Arduino Notes","c":"learning","s":"notes","l":"HTML","cr":"2019-06-07","up":"2025-08-31","zh":"Arduino 与 ESP32 学习源码，覆盖屏幕、舵机、串口和其他外设实验，把硬件尝试保存成可以回看的记录。","en":"Arduino and ESP32 learning code covering displays, servos, serial communication, and other peripheral experiments.","u":"https://github.com/ZiJie-Duan/arduino-note"},{"id":"C_learning_notes","n":"C Notes","c":"learning","s":"notes","l":"C","cr":"2022-07-05","up":"2024-04-02","zh":"按主题整理的 C 语言练习，涉及控制流、输入输出、指针、结构体与一些工具实验，保留从基础到进阶的学习过程。","en":"C exercises organized by topic, including control flow, I/O, pointers, structures, and utility experiments from basic to more advanced material.","u":"https://github.com/ZiJie-Duan/C_learning_notes"},{"id":"python","n":"Python Notes","c":"learning","s":"notes","l":"Python","cr":"2018-01-17","up":"2023-04-11","zh":"从早期 Python 基础到 GUI、装饰器、闭包和语音处理的学习记录，汇集小程序与不同阶段的实践。","en":"Python learning records ranging from early basics to GUIs, decorators, closures, and speech processing, with small programs from different stages.","u":"https://github.com/ZiJie-Duan/python"},{"id":"JavaNote","n":"Java Notes","c":"learning","s":"notes","l":"Java","cr":"2020-02-26","up":"2020-02-27","zh":"Java 入门学习笔记与小程序，记录输入输出、简单计算和基础语法练习。","en":"Introductory Java notes and small programs exploring input/output, simple calculations, and basic syntax.","u":"https://github.com/ZiJie-Duan/JavaNote"},{"id":"go","n":"Go Notes","c":"learning","s":"notes","l":"Go","cr":"2019-04-02","up":"2019-05-08","zh":"Go 语言学习与网络编程实验，包含基础练习、下载程序、SOCKS 通信和客户端相关代码。","en":"Go language and network-programming experiments covering basic exercises, downloads, SOCKS communication, and client-related code.","u":"https://github.com/ZiJie-Duan/go"},{"id":"ZiJie-Duan","n":"GitHub Profile","c":"web","s":"notes","l":"Other","cr":"2024-08-14","up":"2025-11-12","zh":"GitHub 个人资料页的 README 仓库，用来呈现账号介绍与个人表达，也是公开开发记录的入口。","en":"The README repository for the GitHub profile, presenting a short personal introduction and linking into the public development record.","u":"https://github.com/ZiJie-Duan/ZiJie-Duan"},{"id":"claw-code","n":"Claw Code · Fork","c":"ai","s":"fork","l":"Other","cr":"2026-04-01","up":"2026-04-01","zh":"保存的 Claw Code 上游派生仓库，内容涉及编程智能体的运行框架。这里作为关注与研究记录展示。","en":"A fork of upstream Claw Code, covering coding-agent harness work. Listed here as a reference and exploration record.","u":"https://github.com/ZiJie-Duan/claw-code"},{"id":"WeChatMsg","n":"WeChatMsg · Fork","c":"tools","s":"fork","l":"Other","cr":"2024-12-31","up":"2024-11-26","zh":"保存的微信聊天记录导出与分析工具分支，涉及聊天归档、报告和相关探索，保留其上游项目身份。","en":"A fork of a WeChat conversation export and analysis tool, covering archiving, reports, and related exploration while retaining upstream attribution.","u":"https://github.com/ZiJie-Duan/WeChatMsg"},{"id":"ncmDumper","n":"NCM Dumper · Fork","c":"tools","s":"fork","l":"Other","cr":"2023-02-01","up":"2022-06-24","zh":"保存的 NCM 音频格式转换工具分支，提供批量处理脚本和使用说明，作为工具研究记录收录。","en":"A fork of an NCM audio-format conversion utility, with a batch-processing script and usage instructions, retained as a tool reference.","u":"https://github.com/ZiJie-Duan/ncmDumper"}];
+const root=document.documentElement;
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bi=(zh,en)=>`<span class="zh">${esc(zh)}</span><span class="en">${esc(en)}</span>`;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h3=(a,b,c)=>{let n=Math.imul(a|0,374761393)^Math.imul(b|0,668265263)^Math.imul(c|0,1274126177);n=Math.imul(n^(n>>>13),1103515245);n^=n>>>16;return (n>>>0)/4294967296};
+
+/* ---------- language ---------- */
+const langBtn=$('#lang');
+function setLang(l){root.dataset.lang=l;root.lang=l==='en'?'en':'zh-CN';langBtn.textContent=l==='en'?'中文':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
+let lang0='zh';try{lang0=localStorage.getItem('lang')||'zh'}catch(e){}
+setLang(lang0==='en'?'en':'zh');
+langBtn.addEventListener('click',()=>setLang(root.dataset.lang==='en'?'zh':'en'));
+
+/* ---------- data ---------- */
+const CATS=['ai','systems','hardware','web','tools','learning'];
+const CAT={ai:{zh:'AI 与交互',en:'AI & interaction'},systems:{zh:'系统与网络',en:'Systems & networks'},hardware:{zh:'硬件与制造',en:'Hardware & making'},web:{zh:'Web 应用',en:'Web apps'},tools:{zh:'实用工具',en:'Utilities'},learning:{zh:'学习记录',en:'Learning notes'}};
+const STAGE={ready:{zh:'可上手',en:'Documented'},built:{zh:'主体已实现',en:'Core built'},lab:{zh:'实验阶段',en:'Experimental'},notes:{zh:'资料记录',en:'Notes'},fork:{zh:'Fork',en:'Fork'}};
+const count={};CATS.forEach(c=>count[c]=0);REPOS.forEach(r=>count[r.c]++);
+const perYear={};REPOS.forEach(r=>{const y=r.cr.slice(0,4);(perYear[y]=perYear[y]||[]).push(r)});
+const byId={};REPOS.forEach(r=>byId[r.id]=r);
+
+const p2=n=>String(n).padStart(2,'0');
+/* ---------- strata ---------- */
+const layers=$('#layers'),readout=$('#readout');
+const idle=`<span class="mono">${bi('指向一格看名字，点一下跳到索引里那一行','Point at a cell for its name. Click to jump to its index row.')}</span>`;
+readout.innerHTML=idle;
+let html='';
+for(let y=2026;y>=2018;y--){
+  const list=(perYear[y]||[]).slice().sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c));
+  html+=`<div class="layer"><span class="yr">${y}</span><span class="cells">${list.map(r=>`<button type="button" class="cell pat-${r.c}" data-id="${esc(r.id)}" aria-label="${esc(r.n)}, ${esc(CAT[r.c].en)}, ${y}"></button>`).join('')}</span><span class="ct mono">${p2(list.length)}</span></div>`;
+}
+layers.innerHTML=html;
+layers.style.setProperty('--cols',Math.max(1,...Object.values(perYear).map(a=>a.length)));
+$('#legend').innerHTML=CATS.map(c=>`<li><i class="pat pat-${c}"></i><span>${bi(CAT[c].zh,CAT[c].en)}</span><b>${p2(count[c])}</b></li>`).join('');
+function show(id){const r=byId[id];if(!r)return;readout.innerHTML=`<strong>${esc(r.n)}</strong><span class="mono">${r.cr.slice(0,4)} · ${bi(CAT[r.c].zh,CAT[r.c].en)}${r.l!=='Other'?' · '+esc(r.l):''}</span>`}
+layers.addEventListener('pointerover',e=>{const c=e.target.closest('.cell');if(c)show(c.dataset.id)});
+layers.addEventListener('focusin',e=>{const c=e.target.closest('.cell');if(c)show(c.dataset.id)});
+layers.addEventListener('pointerleave',()=>{readout.innerHTML=idle});
+layers.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;setFilter('all');const row=document.getElementById('r-'+c.dataset.id);if(row){openRow(row,true);row.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});row.querySelector('.row-h').focus({preventScroll:true})}});
+
+/* ---------- index ---------- */
+const rowsEl=$('#rows'),filters=$('#filters');
+const sorted=REPOS.slice().sort((a,b)=>a.cr<b.cr?1:a.cr>b.cr?-1:0);
+rowsEl.innerHTML=sorted.map(r=>{const c=CAT[r.c],s=STAGE[r.s]||STAGE.built;return `<li class="row" id="r-${esc(r.id)}" data-c="${r.c}"><button class="row-h" type="button" aria-expanded="false"><span class="r-date">${r.cr.slice(0,7).replace('-','.')}</span><span class="r-name">${esc(r.n)}</span><span class="r-meta"><span class="r-field"><i class="pat pat-${r.c}"></i><span>${bi(c.zh,c.en)}</span></span><span class="r-lang">${r.l==='Other'?'—':esc(r.l)}</span><span class="r-stage">${bi(s.zh,s.en)}</span></span><span class="r-x" aria-hidden="true">+</span></button><div class="row-b" hidden><p>${bi(r.zh,r.en)}</p><a class="go mono" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://',''))} ↗</a></div></li>`}).join('');
+filters.innerHTML=[['all',{zh:'全部',en:'All'},REPOS.length]].concat(CATS.map(c=>[c,CAT[c],count[c]])).map(([k,v,n])=>`<button type="button" class="fbtn mono" data-f="${k}" aria-pressed="${k==='all'}">${bi(v.zh,v.en)}<b>${n}</b></button>`).join('')+`<span class="idx-count mono" id="idxCount"></span>`;
+function openRow(row,open){const b=row.querySelector('.row-h'),body=row.querySelector('.row-b');if(open===undefined)open=body.hidden;body.hidden=!open;b.setAttribute('aria-expanded',String(open));row.querySelector('.r-x').textContent=open?'−':'+';if(open)row.setAttribute('data-open','');else row.removeAttribute('data-open')}
+function setFilter(f){let n=0;$$('.row',rowsEl).forEach(r=>{const on=f==='all'||r.dataset.c===f;r.hidden=!on;if(on)n++});$$('.fbtn',filters).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));$('#idxCount').textContent=`${p2(n)} / ${REPOS.length}`}
+setFilter('all');
+rowsEl.addEventListener('click',e=>{const b=e.target.closest('.row-h');if(b)openRow(b.parentElement)});
+filters.addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b)setFilter(b.dataset.f)});
+
+})();
+</script>
+</body>
+</html>

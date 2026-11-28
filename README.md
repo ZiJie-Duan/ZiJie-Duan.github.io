@@ -1,67 +1,45 @@
-# ZiJie Duan · Code & Exploration
+# ZiJie Duan · 段子杰
 
-A bilingual personal website and complete public-project directory, built with
-Astro and deployed to GitHub Pages on every push to `main`. Chinese lives at `/`,
-English at `/en/`; the directory lives at `/projects/` and `/en/projects/`.
+Personal website, deployed to GitHub Pages on every push to `main`. Chinese
+lives at `/`, English at `/en/`.
 
 ## Structure
 
-- `src/components/Home.astro`: personal introduction, keyboard-accessible field tabs, repository statistics and contact.
-- `src/components/Projects.astro`: server-rendered directory with every public repository and assessment details.
-- `src/data/projects.json`: curated bilingual repository snapshot, descriptions, evidence and source links.
-- `src/data/projects.ts`: shared categories, maturity ordering and search text.
-- `src/scripts/projects.ts`: composable filters, sorting, list/grid view and shareable URL state.
-- `src/scripts/shell.ts`: color theme, persistent preference and keyboard-accessible quick search.
-- `src/styles/modern.css`: responsive light/dark design; `site.css` retains base document styles.
-- `src/assets/social.svg`: source for the generated `public/social.png` preview.
+- `public/index.html`, `public/en/index.html`: the homepage. One WebGL
+  megastructure sits behind everything. Five gates fly the camera to five
+  structures, one per direction (systems, workbench, voice and language, reach,
+  lab), and the chapter under each gate tells that direction in full.
+- `public/projects/index.html`, `public/en/projects/index.html`: the archive, a
+  strata chart by year and a filterable index of the public repositories.
+- `public/fonts/`: self-hosted subsets of Archivo, Martian Mono, Doto and Noto
+  Sans SC (SIL Open Font License 1.1).
+- `src/pages/[app]/`, `src/content/docs/`: app pages and their policy documents
+  (Astro), unchanged. The routes `/<app>/<kind>/` and `/en/<app>/<kind>/` must
+  stay available.
 
-The homepage introduces the person and areas of exploration. Individual projects
-belong in the directory, without featured-project posters or oversized decorative
-initials. Akiko-no-Hikari remains an ordinary text entry in the directory; keep it
-out of the homepage, imagery and social preview. No private organizational projects
-or unverified contribution claims are included.
+The four pages in `public/` are generated, not edited by hand. Their sources
+(the shell, the five chapters and the build scripts) live in a separate design
+repository; `python3 site.py <this repo>/public` writes them here. Each URL sets
+its own language on load; the in-page toggle switches in place.
 
-## Repository coverage and assessment
+The app and document pages still use the earlier layout (`src/layouts/Base.astro`),
+whose quick search reads the older snapshot in `src/data/projects.json`.
 
-The 2026-10-31 snapshot covers all 47 public repositories returned by
-`GET /users/ZiJie-Duan/repos?per_page=100`: 44 non-fork repositories, 3 forks,
-and 6 archived repositories. Counts and language distributions are derived from
-this same dataset. “Public” does not imply a particular software license.
+## Content rules
 
-Each repository was reviewed using its README, recursive file tree and GitHub
-release metadata. Disaster Response Australia additionally uses its nested app
-README. Individual evidence notes link back to public sources. This is a review
-of public materials, not a claim that all repository programs have been run.
-
-Default order: documented workflows, core implementations, experiments,
-learning/content records, then forks. Within a stage, the editorial `order`
-reflects functional scope, documentation and validation evidence. Archive state
-is independent. Do not infer completion from stars, commit dates, a test filename
-or an alpha/beta release alone, and do not invent percentage-complete scores.
-
-When updating the directory, reconcile IDs against the current public repository
-list (paginate if needed), inspect new evidence, edit both language summaries and
-rationales, and update `reviewedAt`. Refresh the social preview count if changed.
-Never include authenticated-only repository data in this public snapshot.
-
-## Interaction and privacy
-
-All directory content is rendered at build time and remains readable without
-JavaScript. Search, filters, theme switching and field tabs are progressive
-enhancements. Query parameters preserve filters across reloads and language
-switching. Quick search opens with Command/Control+K or `/` and closes with Escape.
-
-No external fonts, analytics, runtime GitHub requests or third-party embeds are
-used. Theme preference is stored locally. Email is only copied after a click;
-no project or visitor data is uploaded. Motion honors reduced-motion preferences.
+- The homepage includes private or unreleased projects (Meadow, Trinity, Utter,
+  冲洗) at description level, marked as private. Decided by the owner on
+  2026-11-28; this replaces the earlier rule that excluded them.
+- Akiko-no-Hikari is not listed on the homepage or in the archive.
+- No analytics and no third-party requests: fonts are served from this site.
+- No email address on the homepage. Documents use `{{email}}` from
+  `site.config.mjs`.
 
 ## Verification
 
-Run `npm run build` and `npm run preview`. Check both languages in light/dark mode,
-phone and desktop layouts, all filter combinations, maturity/name/date sorting,
-empty results, URL restoration, language switching and no-JavaScript fallbacks.
-Check keyboard tabs, dialog focus/Escape, theme persistence and email copying.
-The original `/<app>/<kind>/` and `/en/<app>/<kind>/` routes must remain available.
+Run `npm run build` and `npm run preview`. Check `/`, `/en/`, `/projects/`,
+`/en/projects/` in light and dark, on a phone width and a desktop width, and
+that every `/<app>/<kind>/` route still answers.
 
 ## Add or change a document
 
