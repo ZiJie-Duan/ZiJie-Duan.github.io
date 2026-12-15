@@ -1,0 +1,59 @@
+---
+import {href,type Lang} from '../lib'
+import {site} from '../../site.config.mjs'
+interface Props {lang:Lang}
+const {lang}=Astro.props
+const zh=lang==='zh'
+const l=(cn:string,en:string)=>zh?cn:en
+const title='Mewo Keyboard · '+l('iPhone 中文语音键盘','Voice keyboard for iPhone')
+const description=l('回想上一次语音打字，按发送之前，你还改了什么？用四个选择告诉我们。Mewo Keyboard 正在研究中文听写、改口和旁人插话。','Tell us what you edit after dictation. Mewo Keyboard is an iPhone voice keyboard exploring speech cleanup and on-device speaker filtering.')
+const survey='https://mewo-voice.zijie-duan-2002.chatgpt.site/?src=WEB'
+const questions=[
+ [l('需要下载键盘吗？','Do I need to install the keyboard?'),l('不用。这轮只问你最近一次用手机语音打字的经历。不用登录，不用打开麦克风，也不需要预约通话。','No. The four questions are in Chinese and cover your experience with mobile dictation. No sign-in, microphone or appointment is needed.')],
+ [l('回答会怎样使用？','How are answers used?'),l('我们按问题类型汇总，决定优先解决哪些输入问题。提交时只保存选择、日期、渠道码、选项顺序和随机防重复编号。问卷不要求填写姓名或联系方式。','We use the answers to prioritize improvements. The survey records choices, date, source code, option order and a random submission ID to prevent duplicate retries. It asks for no name or contact information.')],
+ [l('怎样参加线上试用？','How do I volunteer to test?'),l('提交问卷后，你可以另外发邮件表达试用意向。来信会显示邮箱，只用于联系试用。可以随时回信退出。登记后请等候邀请，当前页面不提供下载。','After submitting, you can separately volunteer by email. Your email address will only be used for test coordination. Reply to withdraw at any time. Registration does not guarantee an invitation. No download is offered here.')],
+ [l('「只听我说」能滤掉所有旁人的声音吗？','Can it filter out every other voice?'),l('不能。开启后，手机会先用保存在本机的声纹筛选听写片段，可能漏掉自己的话，也可能误收旁人的话。两人同时说话时无法分离，请避开私人谈话。','No. On-device voice matching can miss your words or include someone else’s. It cannot separate overlapping voices. Avoid dictating around private conversations.')],
+ [l('试用版听写时，哪些数据会离开手机？','What happens when I dictate in the beta?'),l('听写需要登录、完全访问、麦克风权限和网络。待命时麦克风保持开启，待命声音不保存。开启筛选时，匹配片段及所需词库和光标前相关文字会经 MEWO 发给千问处理。确认关闭筛选后，后续听写会分段发送完整录音。高级转写也可以单独选择上传整段。本机收件箱保留最近 100 条，含完整听写原音，可手动删除。','Dictation needs sign-in, Full Access, microphone access and a network connection. Standby keeps the microphone active but discards standby audio. Matched audio, relevant glossary entries and preceding text are processed by MEWO and Qwen. Confirming that you want to turn filtering off sends full recordings in segments for subsequent dictations. You can also choose a full upload for a specific transcription. The local Inbox keeps up to 100 items including original dictation audio. You can delete these manually.')]
+]
+---
+<!DOCTYPE html>
+<html lang={l('zh-Hans','en')}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/>
+<link rel="canonical" href={new URL(Astro.url.pathname,site.url)}/><link rel="alternate" hreflang={l('en','zh-Hans')} href={new URL(href(zh?'en':'zh','mewo'),site.url)}/>
+<link rel="icon" href="/mewo/A-Listening-light.svg" type="image/svg+xml"/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+<meta property="og:image" content={new URL('/mewo/research.png', site.url)}/>
+</head>
+<body>
+<header><picture><source media="(prefers-color-scheme: dark)" srcset="/mewo/MEWO-dark.svg"/><img width="109" height="26" src="/mewo/MEWO-light.svg" alt="MEWO"/></picture><a href={href(zh?'en':'zh','mewo')} lang={l('en','zh-Hans')}>{l('English','简体中文')}</a></header>
+<main>
+<section>
+<div class="intro">
+<p class="lead">Mewo Keyboard　/　{l('线上调研','Online study')}</p>
+<h1>{l('说完了，','Done talking.')}<br/>{l('你还改了哪里？','What did you edit?')}</h1>
+<p>{l('想一想上次用语音回消息的情景。从你说完最后一个字，到按下发送，中间发生了什么？','Think back to your last dictated message. What happened between the last word you spoke and the moment you hit send?')}</p>
+<a class="cta" rel="noreferrer" href={survey}>{l('参加 30 秒小调查','Take the survey in Chinese')}</a>
+<small>{l('4 道选择题，无需下载、登录或录音。','Four questions. No downloads, sign-in or audio.')}</small>
+</div>
+<figure aria-hidden="true">
+<svg viewBox="0 0 500 420" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4" d="M2 247H30q8 0 14-31t15 24 16-5 15 7 14 5M395 247q8 0 13-18t13 5 13-5 14 3 16 15h34"/></svg>
+<picture><source media="(prefers-color-scheme: dark)" srcset="/mewo/A-Listening-dark.svg"/><img width="300" height="300" src="/mewo/A-Listening-light.svg" alt=""/></picture>
+<figcaption>{l('我听着呢。','I’m all ears.')}</figcaption>
+</figure>
+</section>
+<article>
+<h2>{l('一把用声音写字的 iPhone 键盘','An iPhone keyboard for writing by voice')}</h2>
+<p>{l('轻点小猫，边想边说。停下来想词时，它会收起笔等你。再点一次，Mewo Keyboard 把整理过的文字放进输入框。发出前，你还可以选中文字，用声音改写。','Tap the cat and speak at your own pace. When you pause to think, the cat lifts its pen and waits. Tap again to put the edited text in your input field. You can also select text and ask for a rewrite.')}</p>
+{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+</article>
+</main>
+<footer><a href={href(lang)}>{l('开发者主页','Developer home')}</a><a href={href(lang,'utter')}>{l('旧版 Utter 文档','Legacy Utter docs')}</a></footer>
+</body></html>
+<style>
+:root{--ink:#30251f;--paper:#fcf4e5;--muted:#705d50;--rule:#d8c7ae}
+@media(prefers-color-scheme:dark){:root{--ink:#fcf4e5;--paper:#2a211e;--muted:#dac8b8;--rule:#57463b}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:auto;width:min(90%,1110px);font:1.08rem/1.8 system-ui,"PingFang SC",sans-serif}a{color:inherit;text-underline-offset:5px}a:hover{opacity:.8}header,footer{display:flex;align-items:center;justify-content:space-between;padding:25px 0;font-size:.97rem}header{border-bottom:1px solid var(--rule)}img{display:block}section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding:clamp(42px,6vw,88px) 0}.intro>p{max-width:440px}p,small,footer{color:var(--muted)}.lead{font-weight:600;font-size:.94rem;margin:0}.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:12px 26px;border-radius:40px;text-decoration:none;margin-top:12px;font-weight:600}small{display:block;margin-top:12px;font-size:.91rem}h1,h2,figcaption{font-family:Baskerville,"Songti SC",serif}h1{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.23;letter-spacing:-.026em;margin:20px 0}html[lang=en] h1{font-size:clamp(2.4rem,4.5vw,3.8rem)}figure{position:relative;margin:0}figure svg{display:block;width:100%}figure img{position:absolute;width:60%;height:auto;left:20%;top:7%}figcaption{text-align:center;font-size:1.5rem;font-style:italic;position:absolute;bottom:3%;width:100%}article{border-top:1px solid var(--rule);padding:44px 0 55px}article>p{max-width:735px;margin-bottom:40px}h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.4;margin:0}details{border-top:1px solid var(--rule)}summary{list-style:none;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:24px;padding:17px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{max-width:780px;margin-top:0}footer{border-top:1px solid var(--rule)}
+@media(max-width:710px){section{display:flex;flex-direction:column;align-items:flex-start;padding:34px 0 28px}figure{width:min(85%,310px);align-self:center}figcaption{font-size:1.18rem}body{font-size:1rem}header{padding:19px 0}.cta{margin-top:4px}article{padding:30px 0}.intro p{margin-bottom:10px}h1{font-size:2.6rem;margin:13px 0}}
+</style>

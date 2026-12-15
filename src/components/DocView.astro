@@ -22,6 +22,9 @@ const { Content } = await render(doc);
     <a href={href(lang, slug)}>{app.name}</a>
   </nav>
   <article class="prose">
+    {slug === 'utter' && <aside>
+      <a href={href(lang, 'mewo')}>{lang === 'zh' ? '这是旧版 Utter 的文档。查看 Mewo Keyboard 的最新介绍。' : 'This page covers the old Utter release. Visit Mewo Keyboard for current information.'}</a>
+    </aside>}
     <h1>{doc.data.title}</h1>
     <p class="meta">{app.name} · {labels.updated} {formatDate(doc.data.updated, lang)}</p>
     {kind === 'beta' && (app.testflight

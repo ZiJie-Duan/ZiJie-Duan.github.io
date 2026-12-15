@@ -9,15 +9,23 @@ interface Props {
 const { lang, app } = Astro.props;
 const docs = await docsOf(lang, app.slug);
 const labels = t(lang);
+const legacy = app.slug === 'utter';
+const zh = lang === 'zh';
+const name = legacy ? 'Mewo Keyboard' : app.name;
+const blurb = legacy ? (zh ? 'Mewo Keyboard 是一款用声音写字的 iPhone 键盘，旧版名为 Utter。' : 'Mewo Keyboard is an iPhone voice keyboard, formerly called Utter.') : app.tagline[lang];
 ---
 
-<Base lang={lang} title={app.name} description={app.tagline[lang]} alternate={href(lang === 'zh' ? 'en' : 'zh', app.slug)}>
+<Base lang={lang} title={name} description={blurb} alternate={href(lang === 'zh' ? 'en' : 'zh', app.slug)}>
   <nav class="crumbs"><a href={href(lang)}>{labels.home}</a></nav>
   <section class="hero">
-    <h1>{app.name}</h1>
-    <p>{app.tagline[lang]}</p>
-    {app.testflight
-      ? <a class="button" href={app.testflight}>{labels.joinBeta}</a>
+    <h1>{name}</h1>
+    <p>{blurb}</p>
+    {legacy
+      ? <a class="button" href={href(lang,'mewo')}>{zh ? '认识 MEWO 和线上调研' : 'Explore MEWO and the study'}</a>
+      : app.testflight
+      ? <a class="button" href={legacy
+      ? <a class="button" href={href(lang,'mewo')}>{zh ? '认识 MEWO 和线上调研' : 'Explore MEWO and the study'}</a>
+      : app.testflight}>{labels.joinBeta}</a>
       : <span class="pill">{labels.betaSoon}</span>}
   </section>
   {lang === 'zh' && app.slug === 'utter' && (
@@ -28,7 +36,8 @@ const labels = t(lang);
       </a>
     </aside>
   )}
-  <h2 class="section">{labels.documents}</h2>
+  <h2 class="section">{legacy ? (zh ? 'Utter 旧版文档' : 'Legacy Utter documents') : labels.documents}</h2>
+  {legacy && <p>{zh ? '以下文档只描述旧版 Utter。新版的声音筛选、录音保存及云端转写方式已有变化。' : 'The documents below describe the previous Utter version. Voice filtering, audio storage and cloud processing have changed.'}</p>}
   <ul class="cards">
     {docs.map((doc) => (
       <li>
