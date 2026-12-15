@@ -20,6 +20,14 @@ const labels = t(lang);
       ? <a class="button" href={app.testflight}>{labels.joinBeta}</a>
       : <span class="pill">{labels.betaSoon}</span>}
   </section>
+  {lang === 'zh' && app.slug === 'utter' && (
+    <aside aria-label="Mewo Keyboard 线上调研">
+      <a class="card" href="https://mewo-voice.zijie-duan-2002.chatgpt.site/?src=WEB" rel="noreferrer">
+        <span class="card-title">上次用语音打字，你最后改了哪里？</span>
+        <span class="card-text">Mewo Keyboard 正在征集中文输入体验。4 道选择题，约 30 秒，无需登录、下载或录音。提交后可自愿登记线上试用意向。</span>
+      </a>
+    </aside>
+  )}
   <h2 class="section">{labels.documents}</h2>
   <ul class="cards">
     {docs.map((doc) => (
